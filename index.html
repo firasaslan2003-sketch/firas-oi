@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>فراس.Ai | Firas AI Pro</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root { --bg: #050811; --card: rgba(15, 23, 42, 0.85); --border: rgba(255, 255, 255, 0.08); --blue: #3b82f6; --purple: #8b5cf6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; user-select: none; }
+      html, body {
+      width: 100%; min-height: 100%; overflow-y: auto;
+      background: var(--bg); color: #f8fafc;
+      display: flex; justify-content: center; align-items: center; padding: 8px;
+      background-image: radial-gradient(circle at 10% 15%, rgba(59, 130, 246, 0.22), transparent 35%),
+                        radial-gradient(circle at 90% 85%, rgba(139, 92, 246, 0.22), transparent 35%);
+    }
+    .card {
+      width: 100%; max-width: 650px; background: var(--card);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border); border-radius: 22px; padding: 14px 14px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+    }
+  .logo-wrap {
+    width: 70px; height: 70px; margin: 0 auto 14px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; font-weight: 800; color: #fff;
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.45);
+  }
+  h1 { font-size: 24px; font-weight: 800; text-align: center; color: #fff; }
+  .sub { text-align: center; color: #94a3b8; font-size: 13px; margin: 5px 0 20px; }
+  input[type="text"] {
+    width: 100%; padding: 15px; border-radius: 14px; background: rgba(9, 13, 22, 0.9);
+    border: 1.5px solid rgba(255,255,255,0.1); color: #fff; font-size: 15px; text-align: center; outline: none; margin-bottom: 14px; user-select: text;
+  }
+  input[type="text"]:focus { border-color: var(--blue); }
+  .btn-main {
+    width: 100%; padding: 14px; border-radius: 14px; border: none;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);
+  }
+  .btn-main:active { transform: scale(0.98); }
+  #msg { margin-top: 14px; padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: center; display: none; }
+  .err { background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35); color: #fca5a5; }
+  .ok { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
+  
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .vip-pill { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.4); color: #34d399; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; }
+  .stats-box { background: rgba(9, 13, 22, 0.75); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+  .stat-row:not(:last-child) { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .grid-tools { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+  .tool-card {
+    background: linear-gradient(145deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-radius: 20px; padding: 24px 14px; text-align: center; cursor: pointer; transition: 0.2s;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+  .tool-card:active { transform: scale(0.97); background: rgba(59,130,246,0.18); }
+  .lux-icon {
+    width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 20px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.25));
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35), inset 0 0 15px rgba(139, 92, 246, 0.2);
+  }
+  .tool-title { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .tool-desc { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  .btn-out { width: 100%; padding: 11px; border-radius: 14px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #fca5a5; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+
+  #fastImgView {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    border: none;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: #111111;
+  }
+  .frame-header { 
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 8px 14px; background: #0b1120;
+    border-bottom: 1px solid var(--border); position: relative; z-index: 20;
+    height: 44px; flex-shrink: 0;
+  }
+  .btn-back { background: rgba(255,255,255,0.1); border: none; color: #fff; padding: 5px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .iframe-wrapper {
+    width: 100%; 
+    height: 430px; 
+    overflow: hidden; 
+    background: #111111; 
+    position: relative;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    direction: ltr;
+  }
+  .iframe-wrapper iframe { 
+    width: 119%; 
+    transform: scale(0.84);
+    transform-origin: top left;
+    margin-top: -50px;
+    height: 1200px; 
+    border: none; 
+    background: #111111; 
+    display: block;
+  }
+
+  .iframe-wrapper.editor-active {
+    flex: 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    border-bottom: none !important;
+  }
+  .iframe-wrapper.editor-active iframe {
+    width: 100% !important;
+    transform: none !important;
+    margin-top: -54px !important;
+    height: calc(100% + 54px) !important;
+  }
+
+  .frame-footer {
+    padding: 7px 10px; background: #0b1120;
+    text-align: center; font-size: 10.5px; color: #94a3b8; position: relative; z-index: 20;
+    height: 32px; flex-shrink: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+</style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="card" id="login">
+    <div class="logo-wrap">AI</div>
+    <h1>فراس<span style="color:#3b82f6">.Ai</span></h1>
+    <p class="sub">بوابة الوصول الذكية • أدخل رمز التفعيل للمتابعة</p>
+    <input id="code" type="text" placeholder="أدخل رمز الاشتراك هنا..." autocomplete="off">
+    <button class="btn-main" id="btn">تفعيل والدخول الآن</button>
+    <div id="msg"></div>
+  </div>
+  <div class="card" id="app" style="display:none">
+<div class="top-bar" style="padding: 4px 10px !important; margin-bottom: 8px !important; box-sizing: border-box !important;">
+      <span style="font-weight:800; font-size:19px;">فراس<span style="color:#3b82f6">.Ai</span></span>
+      <span class="vip-pill">● اشتراك نشط</span>
+    </div>
+    <div class="stats-box" style="padding: 8px 12px; margin-bottom: 10px;">
+      <div class="stat-row"><span style="color:#94a3b8">الرمز المُفعّل:</span><span id="showCode" dir="ltr" style="font-weight:700">---</span></div>
+      <div class="stat-row"><span style="color:#94a3b8">الصلاحية:</span><span id="showExp" style="color:#34d399; font-weight:700">---</span></div>
+      <div class="stat-row"><span style="color:#94a3b8">الجهاز:</span><span id="showDev" dir="ltr" style="font-size:12px">---</span></div>
+    </div>
+    <div class="grid-tools" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+
+    <!-- 1. الأعلى يمين: تعديل وانشاء الصور بالنص (تعمل بدالتك الأصلية) -->
+    <div class="tool-card" onclick="openFastImg()" style="margin-bottom: 0; padding: 16px 10px;">
+        <div class="lux-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org">
+                <defs>
+                    <linearGradient id="luxGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#60A5FA"/>
+                        <stop offset="0.5" stop-color="#A78BFA"/>
+                        <stop offset="1" stop-color="#F472B6"/>
+                    </linearGradient>
+                </defs>
+                <path d="M19 3L20.06 5.94L23 7L20.06 8.06L19 11L17.94 8.06L15 7L17.94 5.94L19 3Z" fill="url(#luxGrad)"/>
+                <path d="M12 4H6C4.34315 4 3 5.34315 3 7V18C3 19.6569 4.34315 21 6 21H17C18.6569 21 20 19.6569 20 18V13" stroke="url(#luxGrad)" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="8.5" cy="9.5" r="1.5" fill="url(#luxGrad)"/>
+                <path d="M4.5 18.5L9.5 13.5C10.1 12.9 11.1 12.9 11.7 13.5L14.5 16.3L16.5 14.3C17.1 13.7 18.1 13.7 18.7 14.3L19.5 15.1" stroke="url(#luxGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 13px;">تعديل وانشاء الصور بالنص</div>
+        <div class="tool-desc" style="font-size: 11px;">ارفع صورة وعدّلها بالوصف</div>
+    </div>
+
+    <!-- 2. الأعلى يسار: مساعد الذكاء الاصطناعي (تعمل بطريقتك الأصلية) -->
+    <div class="tool-card" onclick="window.open('https://chatgpt.com', '_blank')" style="margin-bottom: 0; padding: 16px 10px;">
+        <div class="lux-icon" style="border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.15);">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M9 10h.01"></path>
+                <path d="M15 10h.01"></path>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 13px;">مساعد الذكاء الاصطناعي</div>
+        <div class="tool-desc" style="font-size: 11px;">دردشة ذكية وكتابة أكواد</div>
+    </div>
+
+    <!-- 3. المنتصف بعرض الشاشة: 3D Live بأيقونة مكعب ثلاثي الأبعاد فخمة -->
+    <div class="tool-card" onclick="window.open('https://live3d.io/ai-face-swap', '_blank')" style="grid-column: span 2; margin-bottom: 0; background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(139,92,246,0.22)); border: 1px solid rgba(139,92,246,0.55); box-shadow: 0 4px 20px rgba(99,102,241,0.18);">
+        <div class="lux-icon" style="border-color: rgba(96,165,250,0.6); background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.25));">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://w3.org">
+                <defs>
+                    <linearGradient id="cubeGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38BDF8"/>
+                        <stop offset="0.5" stop-color="#818CF8"/>
+                        <stop offset="1" stop-color="#C084FC"/>
+                    </linearGradient>
+                </defs>
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="url(#cubeGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="url(#cubeGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="12" y1="22.08" x2="12" y2="12" stroke="url(#cubeGrad)" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 16px;">3D Live</div>
+        <div class="tool-desc">تبديل الوجوه في الصور والفيديو بالذكاء الاصطناعي</div>
+    </div>
+
+
+    <!-- 5. الأسفل يسار: تغيير الملابس AI (تعمل بدالتك الأصلية) -->
+    <div class="tool-card" onclick="openClothesTool()" style=" margin-bottom: 0; padding: 14px 10px;">
+        <div class="lux-icon" style="background: rgba(249, 115, 22, 0.15); border: 1px solid rgba(249, 115, 22, 0.35);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 13px;">تغيير الملابس AI</div>
+        <div class="tool-desc" style="font-size: 11px;">تبديل وتجربة الأزياء</div>
+    </div>
+<div class="tool-card" onclick="openOmni()" style="margin-bottom: 0; padding: 14px 10px;">
+        <div class="lux-icon" style="background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.35);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 13px;">محرر الصور Omni</div>
+        <div class="tool-desc" style="font-size: 11px;">تعديل الصور بالوصف ورفع الدقة</div>
+    </div>
+        <!-- 6. توضيح ورفع الدقة -->
+    <div class="tool-card" onclick="window.open('https://imgupscaler.com', '_blank')" style="margin-bottom: 0; padding: 14px 10px;">
+        <div class="lux-icon" style="background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.35);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"/>
+                <polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/>
+                <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 13px;">توضيح ورفع الدقة</div>
+        <div class="tool-desc" style="font-size: 11px;">تحسين جودة الصور 4K مجاناً</div>
+    </div>
+        <div class="tool-card" onclick="window.open('https://photoeditorai.io', '_blank')" style="margin-bottom: 0; padding: 14px 10px;">
+        <div class="lux-icon" style="background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.35);">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 15px;">استوديو التعديل AI</div>
+        <div class="tool-desc" style="font-size: 11px;">تعديل الصور وثبات الشخصيات</div>
+    </div>
+         <div class="tool-card" style="grid-column: span 2; margin-bottom: 0; background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(56, 189, 248, 0.1)); border: 1px solid rgba(56, 189, 248, 0.4); cursor: default; text-align: right; padding: 14px;">
+        <div class="lux-icon" style="border-color: rgba(56, 189, 248, 0.5); background: rgba(14, 165, 233, 0.15); margin-bottom: 10px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                <path d="M16 16h5v5"/>
+            </svg>
+        </div>
+        <div class="tool-title" style="font-size: 14px; color: #38bdf8; margin-bottom: 8px; text-align: center;">تنبيه خاص بقسم (محرر الصور Omni) فقط</div>
+        <div class="tool-desc" style="font-size: 12px; color: #e2e8f0; line-height: 1.7; direction: rtl;">
+            جميع أقسام التطبيق تعمل بشكل دائم ومستمر، أما قسم <b>(محرر الصور Omni)</b> فيمنحك 10 محاولات، وعند انتهائها اتبع التالي لتجديدها:<br>
+            1. اذهب إلى <b>إعدادات الهاتف</b> &gt; <b>التطبيقات</b> &gt; <b>فراس.Ai</b> &gt; <b>التخزين</b> &gt; اضغط <b>مسح البيانات</b>.<br>
+            2. <b>تغيير الشبكة:</b> فعّل <b>وضع الطيران</b> 10 ثوانٍ ثم أوقفه (للشريحة)، أو شغّل <b>VPN</b> بدولة جديدة (للـ Wi-Fi).<br>
+            3. افتح التطبيق وأدخل <b>كود التفعيل</b> مجدداً وستعمل معك 10 محاولات جديدة.<br>
+            <span style="color: #fbbf24; font-weight: bold;">⚠️ تنبيه: احتفظ بكود التفعيل الخاص بك قبل مسح البيانات.</span>
+        </div>
+    </div>
+</div>
+<button class="btn-out" id="outBtn" style="width: 78% !important; margin: 12px auto 6px auto !important; display: block !important; padding: 11px !important;">تسجيل الخروج</button>
+  </div>
+
+  <div class="card" id="fastImgView">
+    <div class="frame-header">
+      <span style="font-weight:800; font-size:16px; color:#3b82f6;">✨ فراس<span style="color:#fff">.Ai</span></span>
+      <button class="btn-back" onclick="closeFastImg()">العودة للرئيسية ↩</button>
+    </div>
+    <div class="iframe-wrapper" id="frameWrap">
+      <iframe id="aiFrame" scrolling="yes" style="overflow-y: auto;" allow="clipboard-read; clipboard-write; camera; microphone" allowfullscreen></iframe>
+
+    </div>
+    <div class="frame-footer">
+      جميع الحقوق محفوظة © 2026 <strong style="color:#3b82f6;">فراس.Ai</strong>
+    </div>
+  </div>
+<script>
+const DB_HOST = "monera2003-c1546-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "https://" + DB_HOST + "/activation_codes";
+let devId = localStorage.getItem("firas_dev");
+if (!devId) {
+  devId = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+  localStorage.setItem("firas_dev", devId);
+}
+
+function showMsg(text, isErr) {
+  const m = document.getElementById("msg");
+  if (!m) return;
+  m.textContent = text;
+  m.className = isErr ? "err" : "ok";
+  m.style.display = "block";
+}
+
+function unlockApp(codeVal, expLabel) {
+  localStorage.setItem("firas_code", codeVal);
+  if (document.getElementById("showCode")) document.getElementById("showCode").textContent = codeVal;
+  if (document.getElementById("showExp")) document.getElementById("showExp").textContent = expLabel;
+  if (document.getElementById("showDev")) document.getElementById("showDev").textContent = devId;
+  if (document.getElementById("login")) document.getElementById("login").style.display = "none";
+  if (document.getElementById("app")) document.getElementById("app").style.display = "block";
+}
+
+async function verifyCode(autoCode) {
+  const inputEl = document.getElementById("code");
+  const entered = (autoCode || (inputEl ? inputEl.value : "")).trim();
+  if (!entered) {
+    showMsg("يرجى إدخال رمز التفعيل أولاً", true);
+    return;
+  }
+
+  const btn = document.getElementById("btn");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "جاري التحقق...";
+  }
+
+  try {
+    const res = await fetch(DB_URL + ".json?t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const codes = await res.json();
+
+    let matchedKey = null;
+    let matchedObj = null;
+
+    for (const key in codes) {
+      if (codes[key] && codes[key].code === entered) {
+        matchedKey = key;
+        matchedObj = codes[key];
+        break;
+      }
+    }
+
+    if (!matchedObj || matchedObj.active === false) {
+      showMsg("رمز التفعيل غير صحيح أو موقوف", true);
+      localStorage.removeItem("firas_code");
+      return;
+    }
+
+    if (matchedKey === "p01") {
+      unlockApp(entered, "دائم مدى الحياة ♾️");
+      return;
+    }
+
+    if (matchedObj.device && matchedObj.device !== "" && matchedObj.device !== devId) {
+      showMsg("هذا الرمز مفعّل مسبقاً على جهاز آخر!", true);
+      localStorage.removeItem("firas_code");
+      return;
+    }
+
+    const now = Date.now();
+    let expires = Number(matchedObj.expires || 0);
+
+    if (!expires || expires === 0) {
+      const days = Number(matchedObj.days || 7);
+      expires = now + days * 24 * 60 * 60 * 1000;
+      const patchRes = await fetch(DB_URL + "/" + matchedKey + ".json", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ device: devId, expires: expires })
+      });
+      if (!patchRes.ok) throw new Error("Patch failed");
+    } else if (now > expires) {
+      showMsg("انتهت صلاحية هذا الرمز", true);
+      localStorage.removeItem("firas_code");
+      return;
+    }
+
+    const expDate = new Date(expires).toLocaleDateString("ar-IQ");
+    unlockApp(entered, "ينتهي في " + expDate);
+  } catch (e) {
+    showMsg("خطأ في الاتصال: فشل الاتصال بالخادم", true);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "تفعيل والدخول الآن";
+    }
+  }
+}
+
+if (document.getElementById("btn")) {
+  document.getElementById("btn").addEventListener("click", () => verifyCode());
+}
+if (document.getElementById("outBtn")) {
+  document.getElementById("outBtn").addEventListener("click", () => {
+    localStorage.removeItem("firas_code");
+    location.reload();
+  });
+}
+
+function openFastImg() {
+  document.getElementById("aiFrame").src = "https://fastimg.ai";
+  document.getElementById("fastImgView").style.display = "flex";
+}
+function openClothesTool() {
+  document.getElementById("aiFrame").src = "https://fastimg.ai";
+  document.getElementById("fastImgView").style.display = "flex";
+}
+function closeFastImg() {
+  document.getElementById("fastImgView").style.display = "none";
+  document.getElementById("aiFrame").src = "about:blank";
+}
+
+window.addEventListener("load", () => {
+  const saved = localStorage.getItem("firas_code");
+  if (saved) verifyCode(saved);
+});
+</script>
+<script>
+function openOmni() {
+    var _u = atob("aHR0cHM6Ly9vbW5pZWRpdG9yLm5ldC9hci9pbWFnZS1lZGl0I2dlbmVyYXRvcg==");
+    
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed; top:0; left:0; width:100%; height:100vh; background:#050811; z-index:99999; overflow:hidden;';
+    
+    var frame = document.createElement('iframe');
+    frame.src = _u;
+    frame.style.cssText = 'width:100%; height:100vh; border:none;';
+    frame.setAttribute('allow', 'camera; microphone; clipboard-read; clipboard-write');
+    
+    var closeBtn = document.createElement('button');
+    closeBtn.innerText = '🏠 عودة إلى الرئيسية';
+    closeBtn.style.cssText = 'position:fixed; top:12px; left:12px; z-index:100000; background:rgba(15,23,42,0.9); color:#fff; border:1px solid rgba(255,255,255,0.25); padding:6px 14px; border-radius:20px; font-size:13px; box-shadow:0 2px 8px rgba(0,0,0,0.4);';
+    closeBtn.onclick = function() { document.body.removeChild(box); };
+    
+    box.appendChild(frame);
+    box.appendChild(closeBtn);
+    document.body.appendChild(box);
+}
+</script>
+</body>
+</html>
